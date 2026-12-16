@@ -19,7 +19,7 @@ Tudo fica no começo do `<script>` dentro do `index.html`.
 
 | O quê | Onde | Situação |
 |---|---|---|
-| WhatsApp do "Já contribuí, avisar os noivos" | `CONFIG.whatsapp` | **falta preencher** (está o número de exemplo) |
+| WhatsApp do "Já contribuí, avisar os noivos" | `CONFIG.whatsapp` | preenchido |
 | Chave, nome e cidade do Pix | `CONFIG.pixChave`, `pixNome`, `pixCidade` | preenchido |
 | Presentes | `const PRESENTES = [...]` | 46 itens |
 | Categorias | `const CATEGORIAS = [...]` | 5 |
