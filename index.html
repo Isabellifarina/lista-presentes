@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de presentes — Isabelli e Tiago</title>
+<meta name="description" content="Lista de presentes do casamento de Isabelli e Tiago, 16 de janeiro de 2027.">
+<meta name="robots" content="noindex">
+<!-- fontes autohospedadas: Cormorant Garamond e Italianno, SIL Open Font License 1.1
+     (licencas em assets/fontes/). Nada e carregado de fora deste dominio. -->
+<link rel="preload" href="assets/fontes/italianno-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url('assets/fontes/cormorant-garamond-latin-300-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fontes/cormorant-garamond-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fontes/cormorant-garamond-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url('assets/fontes/cormorant-garamond-latin-300-italic.woff2') format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('assets/fontes/cormorant-garamond-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Italianno';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fontes/italianno-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fontes/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fontes/inter-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('assets/fontes/inter-latin-600-normal.woff2') format('woff2')}
+</style>
+<style>
+:root{
+  --marfim:#F7F3EA; --marfim-alto:#FCFAF6; --papel:#F2ECE0;
+  --salvia:#A8B39A; --salvia-claro:#C6CDBC;
+  --oliva:#3E4733; --oliva-md:#5C6A4C; --oliva-suave:#7A866A;
+  --blush:#E3C4C0; --blush-fundo:#F3E4E1;
+  --ouro:#B08D4F; --ouro-claro:#D4B778; --ouro-escuro:#8E6F39;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --script:'Italianno','Cormorant Garamond',cursive;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fino:.26em; --maxw:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--serif); color:var(--oliva); background:var(--marfim);
+  font-size:18px; line-height:1.72; font-weight:300;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+/* ---------- utilitarios tipograficos ---------- */
+.label{
+  font-size:.72rem; letter-spacing:var(--fino); text-transform:uppercase;
+  font-weight:500; color:var(--oliva-suave);
+}
+.script{font-family:var(--script);font-weight:400;line-height:.92;letter-spacing:.01em}
+.centro{text-align:center}
+.filete{width:1px;height:64px;background:linear-gradient(to bottom,transparent,var(--salvia),transparent);margin:0 auto}
+.ornamento{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--salvia)}
+.ornamento::before,.ornamento::after{content:"";height:1px;width:52px;background:currentColor;opacity:.55}
+.ornamento svg{width:18px;height:18px;opacity:.75}
+.casal{font-family:var(--serif);font-size:.72rem!important;letter-spacing:var(--fino);text-transform:uppercase;color:var(--ouro-escuro)!important;margin:0 auto 14px!important;max-width:none!important;font-weight:500;line-height:1.6}
+.casal span{white-space:nowrap}
+/* ---------- MODAL DE PAGAMENTO ---------- */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
+.modal-fundo{position:absolute;inset:0;background:rgba(36,42,28,.62);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:fade .35s ease both}
+.modal-caixa{position:relative;z-index:1;width:min(430px,100%);max-height:92vh;overflow-y:auto;
+  background:var(--marfim-alto);border:1px solid rgba(168,179,154,.6);text-align:center;
+  padding:clamp(30px,5vw,44px) clamp(22px,4.5vw,36px);
+  box-shadow:0 40px 90px -40px rgba(30,36,22,.7);
+  animation:sobe .45s cubic-bezier(.19,1,.22,1) both}
+@keyframes sobe{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+.modal-x{position:absolute;top:12px;right:14px;width:34px;height:34px;font-size:1.5rem;line-height:1;
+  color:var(--oliva-suave);transition:color .3s}
+.modal-x:hover{color:var(--oliva)}
+.modal-caixa .titulo{font-size:clamp(1.9rem,5.5vw,2.5rem);margin-bottom:4px}
+.pix-valor{font-size:1.5rem;color:var(--ouro-escuro);margin-bottom:22px;font-variant-numeric:tabular-nums}
+.pix-valor.livre{font-size:.95rem;color:var(--oliva-suave);margin-bottom:20px;font-style:italic}
+.pix-qr{width:min(260px,62vw);aspect-ratio:1;margin:0 auto 18px;display:grid;place-items:center;
+  background:#fff;padding:12px;border:1px solid rgba(168,179,154,.5)}
+.pix-qr img,.pix-qr canvas{width:100%!important;height:auto!important;display:block}
+.pix-qr.vazio{display:none}
+.pix-instrucao{font-size:.92rem;color:var(--oliva-suave);line-height:1.55;margin-bottom:16px}
+.pix-copiado{min-height:1.3em;font-size:.84rem;color:var(--ouro-escuro);margin-top:10px;font-style:italic}
+.modal-caixa .btn{width:100%;justify-content:center}
+.pix-alt{margin-top:26px;padding-top:22px;border-top:1px solid rgba(168,179,154,.45)}
+.pix-alt p{font-size:.9rem;color:var(--oliva-suave);margin-bottom:14px}
+.pix-aviso{margin-top:26px;padding-top:22px;border-top:1px solid rgba(168,179,154,.45)}
+.pix-aviso p{font-size:.82rem;color:var(--oliva-suave);margin-top:12px;line-height:1.5;font-style:italic}
+/* ---------- secoes ---------- */
+section{position:relative}
+.bloco{max-width:var(--maxw);margin:0 auto;padding:clamp(72px,11vw,132px) 22px}
+.bloco.estreito{max-width:760px}
+.titulo{font-family:var(--script);font-size:clamp(2.9rem,7.5vw,4.6rem);font-weight:400;color:var(--oliva);line-height:.95;margin-bottom:8px}
+.subtitulo{font-size:.72rem;letter-spacing:var(--fino);text-transform:uppercase;color:var(--ouro);margin-bottom:22px;font-weight:500}
+p.corpo{font-size:clamp(1.02rem,2.3vw,1.16rem);color:var(--oliva-md);max-width:58ch;margin-inline:auto;line-height:1.82}
+/* ---------- botoes ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:17px 40px;border:1px solid var(--oliva);color:var(--oliva);
+  font-size:.7rem;letter-spacing:var(--fino);text-transform:uppercase;font-weight:500;
+  text-decoration:none;position:relative;overflow:hidden;transition:color .5s ease;
+}
+.btn::before{content:"";position:absolute;inset:0;background:var(--oliva);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.22,.7,.3,1);z-index:-1}
+.btn:hover{color:var(--marfim)}
+.btn:hover::before{transform:scaleX(1)}
+.btn span{position:relative;z-index:1}
+.btn.ouro{border-color:var(--ouro);color:var(--ouro-escuro)}
+.btn.ouro::before{background:var(--ouro)}
+.btn.ouro:hover{color:#fff}
+.btn.cheio{background:var(--oliva);color:var(--marfim);border-color:var(--oliva)}
+.btn.cheio::before{background:var(--ouro)}
+.btn.cheio:hover{color:#fff;border-color:var(--ouro)}
+/* ---------- rodape ---------- */
+footer{background:var(--oliva);color:var(--marfim);text-align:center;padding:clamp(60px,9vw,92px) 22px}
+footer .selo{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 24px;color:var(--ouro-claro)}
+footer .selo::before,footer .selo::after{content:"";height:1px;width:40px;background:currentColor;opacity:.45}
+footer .selo svg{width:15px;height:15px;opacity:.8}
+footer .nomes{font-family:var(--script);font-size:clamp(2.6rem,8vw,3.8rem);line-height:1}
+footer .data{font-size:.68rem;letter-spacing:.42em;text-indent:.42em;margin-top:18px;opacity:.74}
+footer .nota{margin-top:30px;font-size:.82rem;opacity:.55;font-style:italic}
+/* ================= PRESENTES ================= */
+#presentes{background:var(--marfim);animation:fade .7s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.topo-presentes{background:var(--papel);border-bottom:1px solid rgba(168,179,154,.4);text-align:center;padding:clamp(64px,10vw,104px) 22px clamp(40px,6vw,58px)}
+.topo-presentes .selo{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 22px;color:var(--ouro)}
+.topo-presentes .selo::before,.topo-presentes .selo::after{content:"";height:1px;width:34px;background:currentColor;opacity:.5}
+.topo-presentes .selo svg{width:14px;height:14px;opacity:.8}
+.topo-presentes h1{font-family:var(--script);font-size:clamp(3rem,9vw,4.8rem);font-weight:400;line-height:.95}
+.topo-presentes p{max-width:56ch;margin:18px auto 0;color:var(--oliva-md);font-size:1.04rem;line-height:1.78}
+
+/* filtros */
+.filtros{position:sticky;top:0;z-index:30;background:rgba(247,243,234,.93);backdrop-filter:blur(12px);border-bottom:1px solid rgba(168,179,154,.36)}
+.filtros-in{max-width:var(--maxw);margin:0 auto;padding:14px 18px;display:flex;gap:8px;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+.filtros-in::-webkit-scrollbar{display:none}
+@media(min-width:860px){.filtros-in{justify-content:center;flex-wrap:wrap;overflow:visible}}
+.chip{
+  font-family:var(--sans);white-space:nowrap;padding:9px 18px;border:1px solid rgba(168,179,154,.75);border-radius:999px;
+  font-size:.66rem;letter-spacing:.17em;text-transform:uppercase;color:var(--oliva-md);
+  transition:all .35s cubic-bezier(.22,.7,.3,1);
+}
+.chip:hover{border-color:var(--ouro);color:var(--ouro-escuro)}
+.chip[aria-pressed="true"]{background:var(--oliva);border-color:var(--oliva);color:var(--marfim)}
+
+/* grade */
+.grade{max-width:var(--maxw);margin:0 auto;padding:clamp(34px,6vw,58px) 18px clamp(70px,10vw,110px);
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:clamp(16px,2.4vw,26px)}
+/* ---------- barra da loja: categorias, valor e ordem ---------- */
+.loja-controles{max-width:var(--maxw);margin:0 auto;padding:0 18px 13px;
+  display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.loja-controles label{font-family:var(--sans);display:inline-flex;flex-direction:column;gap:5px;font-size:.6rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--oliva-suave)}
+.loja-controles label span{padding-left:3px}
+.loja-controles select{font-family:var(--sans);font-size:.92rem;color:var(--oliva);
+  background:rgba(255,255,255,.65);border:1px solid rgba(168,179,154,.6);border-radius:999px;
+  padding:8px 30px 8px 13px;cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235A6353' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:11px}
+.loja-controles select:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.loja-contagem{font-family:var(--sans);margin:0 0 3px auto;font-size:.8rem;font-style:normal;color:var(--oliva-suave)}
+@media(max-width:520px){.loja-contagem{margin:2px 0 0;width:100%}}
+
+/* preço com a parcela embaixo */
+.card .preco{display:flex;flex-direction:column;gap:2px}
+.card .parcela{font-size:.74rem;font-style:italic;color:var(--oliva-suave);letter-spacing:.01em}
+
+/* presente que já foi dado: continua na lista, dizendo que ela anda */
+.card.dado{opacity:.6}
+.card.dado h3{text-decoration:line-through;text-decoration-color:rgba(90,99,83,.45)}
+.tarja.dada{background:var(--oliva-suave);color:var(--papel);border-color:var(--oliva-suave)}
+.card .foto .tarja{font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.09em;
+  padding:6px 10px;border-radius:5px;background:var(--papel);border:1px solid rgba(176,141,79,.6);
+  color:var(--ouro-escuro);width:auto;display:inline-block}
+.dar.inerte{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oliva-suave);
+  border:1px solid rgba(168,179,154,.6);padding:9px 16px;white-space:nowrap;cursor:default}
+
+/* lista vazia depois de filtrar */
+.vazio .limpar{display:block;margin:14px auto 0;font-family:inherit;font-size:.66rem;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--ouro-escuro);background:transparent;
+  border:1px solid rgba(212,180,131,.7);border-radius:999px;padding:9px 18px;cursor:pointer}
+
+.card{
+  position:relative;background:var(--marfim-alto);border:1px solid rgba(168,179,154,.44);
+  display:flex;flex-direction:column;overflow:hidden;font-family:var(--sans);
+  transition:transform .5s cubic-bezier(.22,.7,.3,1),box-shadow .5s,border-color .5s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 26px 48px -28px rgba(42,48,34,.4);border-color:rgba(176,141,79,.6)}
+
+/* foto do produto, de ponta a ponta no topo */
+.card .foto{position:relative;background:#fff;border-bottom:1px solid rgba(168,179,154,.32)}
+.card .foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
+  transition:transform .7s cubic-bezier(.22,.7,.3,1)}
+.card:hover .foto img{transform:scale(1.035)}
+.card .foto .tarja{position:absolute;top:11px;left:11px;margin:0}
+
+.card .corpo{padding:17px 17px 18px;display:flex;flex-direction:column;flex:1}
+.card h3{font-family:var(--sans);font-size:.97rem;font-weight:500;line-height:1.35;
+  letter-spacing:-.005em;color:var(--oliva);margin-bottom:6px}
+.card p{font-family:var(--sans);font-size:.83rem;font-style:normal;color:var(--oliva-suave);
+  line-height:1.5;margin-bottom:14px;flex:1}
+
+.card .rodape{display:flex;flex-direction:column;gap:1px;margin:0 0 13px;padding:0;border:0}
+.card .valor{font-family:var(--sans);font-size:1.32rem;font-weight:600;letter-spacing:-.02em;
+  color:var(--oliva);font-variant-numeric:tabular-nums;line-height:1.1}
+.card .valor i{font-style:normal;font-size:.56em;font-weight:500;opacity:.6;margin-right:3px;
+  letter-spacing:0;vertical-align:.12em}
+.card .parcela{font-family:var(--sans);font-size:.75rem;font-style:normal;font-weight:400;
+  color:var(--oliva-suave);letter-spacing:0}
+
+/* chamada de loja: botão cheio, largura toda */
+.card .dar{display:block;width:100%;text-align:center;font-family:var(--sans);
+  font-size:.73rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--papel);background:var(--oliva);border:1px solid var(--oliva);
+  padding:12px 14px;border-radius:7px;text-decoration:none;white-space:nowrap;
+  transition:background .3s,border-color .3s,color .3s}
+.card .dar:hover{background:var(--ouro-escuro);border-color:var(--ouro-escuro)}
+.card .dar.inerte{background:transparent;color:var(--oliva-suave);
+  border-color:rgba(168,179,154,.6);cursor:default}
+/* cartão de contribuição livre, no fim da lista */
+/* a chave Pix em texto, para quem prefere digitar a escanear */
+.pix-chave{margin-top:20px;padding-top:18px;border-top:1px solid rgba(168,179,154,.4)}
+.pix-chave p{font-size:.82rem;color:var(--oliva-suave);margin:0 0 9px}
+.pix-chave code{display:block;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.86rem;letter-spacing:.02em;color:var(--oliva);background:rgba(255,255,255,.6);
+  border:1px solid rgba(168,179,154,.5);border-radius:9px;padding:11px 13px;
+  word-break:break-all;line-height:1.5;user-select:all}
+.pix-chave button{margin-top:9px;font-family:inherit;font-size:.63rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ouro-escuro);background:transparent;cursor:pointer;
+  border:1px solid rgba(212,180,131,.7);border-radius:999px;padding:8px 16px;transition:all .3s}
+.pix-chave button:hover{background:var(--ouro);color:var(--papel);border-color:var(--ouro)}
+
+.card.livre{grid-column:1/-1;background:linear-gradient(180deg,rgba(212,180,131,.10),rgba(247,243,234,0));
+  border-color:rgba(212,180,131,.55)}
+.card.livre h3{margin-top:0}
+.card.livre .corpo,.card.livre{padding:0}
+.card.livre .valor-livre{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oliva-suave)}
+.card.unico{border-color:rgba(176,141,79,.55);background:linear-gradient(170deg,#FDFBF6,#F6EFE2)}
+.card .tarja{
+  display:inline-block;margin-bottom:12px;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ouro-escuro);border:1px solid rgba(176,141,79,.5);padding:4px 10px;border-radius:999px;
+}
+.vazio{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--oliva-suave);font-style:italic}
+
+.nota-pagamento{background:var(--papel);border-top:1px solid rgba(168,179,154,.4);text-align:center;padding:clamp(52px,8vw,80px) 22px}
+.nota-pagamento p{max-width:52ch;margin-inline:auto;color:var(--oliva-md);font-size:1rem}
+.nota-pagamento .btn{margin-top:26px}
+
+@media(max-width:620px){
+  body{font-size:17px}
+  .cartao{padding:38px 22px}
+  .bloco{padding-inline:18px}
+  .grade{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="modal" id="modal-pix" hidden role="dialog" aria-modal="true" aria-labelledby="pix-nome">
+  <div class="modal-fundo" data-fechar></div>
+  <div class="modal-caixa">
+    <button class="modal-x" data-fechar aria-label="Fechar">&times;</button>
+    <p class="subtitulo">Contribuição</p>
+    <h3 class="titulo" id="pix-nome">Contribuir por Pix</h3>
+    <p class="pix-valor livre" id="pix-valor">Você escolhe o valor no app do banco</p>
+
+    <div id="bloco-pix">
+      <div class="pix-qr" id="pix-qr"></div>
+      <p class="pix-instrucao" id="pix-instrucao">Abra o app do seu banco, escolha Pix e aponte a câmera — ou copie o código abaixo.</p>
+      <button class="btn" id="pix-copiar"><span>Copiar código Pix</span></button>
+      <p class="pix-copiado" id="pix-copiado"></p>
+
+      <div class="pix-chave">
+        <p>Ou use a chave Pix direto no app do banco:</p>
+        <code id="pix-chave-texto"></code>
+        <button type="button" id="copiar-chave">Copiar chave</button>
+      </div>
+    </div>
+
+    <div class="pix-aviso">
+      <a class="btn cheio" id="link-avisar" target="_blank" rel="noopener"><span>Já contribuí, avisar os noivos</span></a>
+      <p>Só para a gente saber que foi você e poder agradecer direito.</p>
+    </div>
+  </div>
+</div>
+
+<section id="presentes">
+  <div class="topo-presentes">
+    <div class="selo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 21c0-5 3-8 8-9-5-1-8-4-8-9-0 5-3 8-8 9 5 1 8 4 8 9z"/></svg></div>
+    <p class="casal">Casamento de <span>Isabelli e Tiago</span> · <span>16 . 01 . 2027</span></p>
+    <h1>Lista de presentes</h1>
+    <p>Escolha o que fizer sentido para você. Cada item é um pedaço da nossa vida a dois — alguns bem literais, outros nem tanto. Não existe presente pequeno aqui.</p>
+  </div>
+
+  <nav class="filtros" aria-label="Filtrar a lista">
+    <div class="filtros-in" id="filtros"></div>
+    <div class="loja-controles">
+      <label><span>Valor</span><select id="sel-faixa"></select></label>
+      <label><span>Ordem</span><select id="sel-ordem"></select></label>
+      <p class="loja-contagem" id="loja-contagem" role="status"></p>
+    </div>
+  </nav>
+
+  <div class="grade" id="grade"></div>
+
+  <footer>
+    <div class="selo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 21c0-5 3-8 8-9-5-1-8-4-8-9-0 5-3 8-8 9 5 1 8 4 8 9z"/></svg></div>
+    <div class="nomes">Obrigado</div>
+    <p class="nota">de coração, Isabelli e Tiago</p>
+  </footer>
+</section>
+
+<script>
+/* =====================================================================
+   PAINEL DE CONTROLE — edite daqui para baixo
+   ===================================================================== */
+const CONFIG = {
+  // WhatsApp que recebe o "Já contribuí, avisar os noivos" (só números, com DDI 55)
+  whatsapp: "5514999999999",
+
+  // Pix: taxa zero e o convidado não sai do site. Preencha os três campos.
+  //   pixChave  = CPF (só números), celular (+55...), e-mail ou chave aleatória
+  //   pixNome   = titular da conta, como está no banco (até 25 caracteres)
+  //   pixCidade = cidade do titular (até 15 caracteres, sem acento)
+  pixChave:  "21e0e49b-a1c7-409e-8b8f-7b706b4f3514",
+  pixNome:   "ISABELLI LAIS FARINA JANA",
+  pixCidade: "BAURU"
+  // Cada presente tem seu próprio link de pagamento do Mercado Pago, no
+  // campo "link" da lista abaixo. É lá que a pessoa escolhe cartão ou Pix.
+};
+
+/* Grupos da lista — aparecem como seções, do maior valor para o menor. */
+const CATEGORIAS = [
+  { id:"moveis",  nome:"Móveis" },
+  { id:"eletros", nome:"Eletrodomésticos" },
+  { id:"mesa",    nome:"Cozinha e mesa" },
+  { id:"enxoval", nome:"Cama e banho" },
+  { id:"rir",     nome:"Para rir" }
+];
+
+/* Cada presente: cod (para o iCasei), n (nome), d (descrição), v (valor),
+   g (grupo), unico (opcional), link (cole aqui a URL do item no iCasei). */
+const PRESENTES = [
+ {cod:"P01",g:"moveis",v:5000,unico:true,link:"https://mpago.la/1prmN7E",n:"Cozinha planejada sob medida",d:"Os armários da cozinha inteira, do piso ao teto. Único na lista."},
+ {cod:"P02",g:"moveis",v:3200,link:"https://mpago.la/2civpBp",n:"Guarda-roupa de casal 6 portas",d:"Com gavetas internas e espelho."},
+ {cod:"P03",g:"moveis",v:2900,link:"https://mpago.la/2D3Rj4E",n:"Cama box baú king com colchão",d:"Base com baú e colchão de molas ensacadas."},
+ {cod:"P04",g:"eletros",v:2400,link:"https://mpago.la/2t5iuFR",n:"Geladeira frost free 400L",d:"Duas portas, sem degelo."},
+ {cod:"P05",g:"moveis",v:2100,link:"https://mpago.la/2Ub6ZMs",n:"Sofá retrátil e reclinável 3 lugares",d:"O lugar onde a gente vai passar as noites de domingo."},
+ {cod:"P06",g:"moveis",v:1900,link:"https://mpago.la/1xz9yKb",n:"Mesa de jantar com 6 cadeiras",d:"Para receber vocês de volta, com calma."},
+ {cod:"P07",g:"eletros",v:1650,link:"https://mpago.la/2GU5W11",n:"Máquina de lavar 13 kg",d:"Abertura superior, com ciclo rápido."},
+ {cod:"P08",g:"eletros",v:1480,link:"https://mpago.la/1aDu3T8",n:"Smart TV 55 polegadas",d:"Para a sala, com os aplicativos de sempre."},
+ {cod:"P09",g:"moveis",v:1250,link:"https://mpago.la/2wQADjL",n:"Rack e painel para a sala",d:"Conjunto completo, com nichos."},
+ {cod:"P10",g:"eletros",v:1100,link:"https://mpago.la/1yddDsy",n:"Forno elétrico de embutir",d:"Com grill e timer, embutido na bancada."},
+ {cod:"P11",g:"moveis",v:980,link:"https://mpago.la/1r4m4Yy",n:"Aparador buffet 4 portas",d:"Para a louça boa e o que não cabe na cozinha."},
+ {cod:"P12",g:"eletros",v:940,link:"https://mpago.la/1wCvmBe",n:"Cooktop 5 bocas com coifa",d:"Fogão de embutir mais a coifa de parede."},
+ {cod:"P13",g:"moveis",v:870,link:"https://mpago.la/17fvsfK",n:"Estante para livros e objetos",d:"Prateleiras abertas, para a parede da sala."},
+ {cod:"P14",g:"enxoval",v:760,link:"https://mpago.la/1V12eVo",n:"Enxoval de cama king completo",d:"Lençóis, edredom, colcha e porta-travesseiros."},
+ {cod:"P15",g:"eletros",v:720,link:"https://mpago.la/1xL4kNi",n:"Micro-ondas 34 litros",d:"Capacidade grande, com painel digital."},
+ {cod:"P16",g:"moveis",v:690,link:"https://mpago.la/1ZFvVuo",n:"Cadeira de escritório ergonômica",d:"Para o home office, com apoio lombar."},
+ {cod:"P17",g:"rir",v:660,link:"https://mpago.la/14gAs5M",n:"Um ano de Netflix, Spotify e companhia",d:"Porque sofá novo sem streaming é só um sofá."},
+ {cod:"P18",g:"eletros",v:630,link:"https://mpago.la/1cG5URu",n:"Multiprocessador de alimentos",d:"Processador, liquidificador e batedor no mesmo aparelho."},
+ {cod:"P19",g:"eletros",v:580,link:"https://mpago.la/26sHMpy",n:"Air fryer forno 12 litros",d:"Modelo forno, com porta de vidro e cesto."},
+ {cod:"P20",g:"eletros",v:520,link:"https://mpago.la/2PX8zkG",n:"Cafeteira expresso",d:"De cápsula, para o café de todas as manhãs."},
+ {cod:"P21",g:"mesa",v:480,link:"https://mpago.la/1e5bj9i",n:"Jogo de panelas antiaderente 5 peças",d:"Com tampas de vidro e cabo frio."},
+ {cod:"P22",g:"moveis",v:460,link:"https://mpago.la/1crLZJH",n:"Cabeceira estofada king",d:"Estofada em suede, para a cama do casal."},
+ {cod:"P23",g:"eletros",v:440,link:"https://mpago.la/2nYVADV",n:"Batedeira planetária",d:"Com tigela de inox e três batedores."},
+ {cod:"P24",g:"rir",v:430,link:"https://mpago.la/2PvLY3E",n:"Um ano de café em cápsula",d:"Cafeteira sem cápsula é um enfeite caro. Alguém precisava pensar nisso."},
+ {cod:"P25",g:"eletros",v:410,link:"https://mpago.la/1E22DGk",n:"Panela de pressão elétrica",d:"Digital, com funções programadas."},
+ {cod:"P26",g:"enxoval",v:370,link:"https://mpago.la/1ATry5W",n:"Edredom king com porta-travesseiros",d:"Para o inverno, em algodão."},
+ {cod:"P27",g:"rir",v:350,link:"https://mpago.la/21asK2a",n:"Um mês de delivery, para ninguém cozinhar",d:"Primeiro mês de casados. Ninguém cozinha. É lei."},
+ {cod:"P28",g:"mesa",v:340,link:"https://mpago.la/2Bo4aEw",n:"Aparelho de jantar 20 peças",d:"Pratos, sobremesa e xícaras em porcelana."},
+ {cod:"P29",g:"enxoval",v:320,link:"https://mpago.la/1NSL7rn",n:"Jogo de lençóis king 400 fios",d:"Em algodão egípcio, com elástico."},
+ {cod:"P30",g:"mesa",v:300,link:"https://mpago.la/1T8db77",n:"Jogo de taças de cristal 6 peças",d:"Para vinho tinto, daquelas que só saem em dia especial."},
+ {cod:"P31",g:"eletros",v:280,link:"https://mpago.la/1qXpzBK",n:"Liquidificador de alta rotação",d:"Copo de vidro, com função para gelo."},
+ {cod:"P32",g:"rir",v:260,link:"https://mpago.la/1vdSXi1",n:"A conta de luz do primeiro mês",d:"Romântico, não. Necessário, muito."},
+ {cod:"P33",g:"rir",v:200,link:"https://mpago.la/2CToMhE",n:"Uma faxina completa, daquelas de antes da visita",d:"A casa nova fica impecável por exatamente 48 horas."},
+ {cod:"P34",g:"eletros",v:190,link:"https://mpago.la/2AWBXHb",n:"Ferro a vapor com base cerâmica",d:"Com vapor vertical e desligamento automático."},
+ {cod:"P35",g:"rir",v:180,link:"https://mpago.la/1morRtN",n:"Um ano de Dorflex para as costas do Tiago",d:"Ele vai reclamar de alguma dor. É estatística, não é previsão."},
+ {cod:"P36",g:"enxoval",v:170,link:"https://mpago.la/1q3U2WJ",n:"Jogo de toalhas de banho 4 peças",d:"Algodão, banho e rosto."},
+ {cod:"P37",g:"mesa",v:150,link:"https://mpago.la/21MumXg",n:"Faqueiro 36 peças em inox",d:"Serve seis pessoas, com estojo."},
+ {cod:"P38",g:"rir",v:140,link:"https://mpago.la/1cj9kV8",n:"Um ano de Coca-Cola para o noivo",d:"Tiago não bebe cerveja, nunca bebeu. Mas Coca gelada ele aceita em qualquer horário."},
+ {cod:"P39",g:"mesa",v:130,link:"https://mpago.la/1VSJAGR",n:"Kit de utensílios de cozinha 19 peças",d:"Silicone, com suporte de bancada."},
+ {cod:"P40",g:"mesa",v:120,link:"https://mpago.la/173yNhv",n:"Conjunto de bowls de inox com tampa",d:"Três tamanhos, empilháveis."},
+ {cod:"P41",g:"mesa",v:110,link:"https://mpago.la/2B2sjYb",n:"Potes de vidro herméticos 6 peças",d:"Para a despensa, com tampa de trava."},
+ {cod:"P42",g:"mesa",v:90,link:"https://mpago.la/2LdvRue",n:"Jarra de vidro com tampa 1,3 L",d:"Borossilicato, vai à geladeira."},
+ {cod:"P43",g:"rir",v:80,link:"https://mpago.la/21z91iF",n:"Meias novas, para o Tiago perder",d:"Três semanas. É a média histórica."},
+ {cod:"P44",g:"mesa",v:70,link:"https://mpago.la/1hp1gML",n:"Conjunto de copos de vidro 6 peças",d:"Para água e suco, do dia a dia."},
+ {cod:"P45",g:"rir",v:60,link:"https://mpago.la/2cFK4P4",n:"Uma dose de paciência para a noiva",d:"Organizar casamento é esporte de alto rendimento. Ela precisa de reposição."},
+ {cod:"P46",g:"rir",v:50,link:"https://mpago.la/2CaKCdT",n:"O café que salva a segunda-feira",d:"A primeira depois da lua de mel. Vai ser dura."}
+];
+
+const FAIXAS = [
+  {id:"tudo", rotulo:"Qualquer valor",       teste:()=>true},
+  {id:"f1",   rotulo:"Até R$ 200",           teste:p=>p.v<=200},
+  {id:"f2",   rotulo:"R$ 200 a R$ 500",      teste:p=>p.v>200 && p.v<=500},
+  {id:"f3",   rotulo:"R$ 500 a R$ 1.000",    teste:p=>p.v>500 && p.v<=1000},
+  {id:"f4",   rotulo:"Acima de R$ 1.000",    teste:p=>p.v>1000}
+];
+
+const ORDENS = [
+  {id:"destaque", rotulo:"Em destaque"},
+  {id:"menor",    rotulo:"Menor preço"},
+  {id:"maior",    rotulo:"Maior preço"}
+];
+/* ===================== fim do painel de controle ===================== */
+
+/* ---------- utilidades ---------- */
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const brl = v => v.toLocaleString('pt-BR');
+
+/* ---------- render da lista ---------- */
+let catAtiva = "todos", faixaAtiva = "tudo", ordemAtiva = "destaque";
+
+/* valor de uma parcela, arredondado para cima no centavo */
+const parcela = (v, n) => (Math.ceil(v / n * 100) / 100)
+  .toLocaleString('pt-BR', { minimumFractionDigits:2, maximumFractionDigits:2 });
+
+/* Intercala caro e barato em vez de empilhar numa escada de preço.
+   Divide a lista ordenada em quatro blocos e vai pegando um de cada,
+   então qualquer trecho da tela mostra a faixa inteira — o preço de um
+   item é lido ao lado dos outros, e não isolado. */
+function intercalar(lista){
+  if (lista.length < 4) return [...lista];
+  const ordenada = [...lista].sort((a,b)=>b.v-a.v);
+  const blocos = 4, tam = Math.ceil(ordenada.length/blocos);
+  const partes = [];
+  for (let i=0;i<ordenada.length;i+=tam) partes.push(ordenada.slice(i,i+tam));
+  const fora = [];
+  for (let i=0;i<tam;i++) for (const bl of partes) if (bl[i]) fora.push(bl[i]);
+  return fora;
+}
+
+function montarFiltros(){
+  const chips = [{id:'todos', nome:'Tudo'}, ...CATEGORIAS];
+  $('#filtros').innerHTML = chips.map(c=>
+    `<button class="chip" data-f="${c.id}" aria-pressed="${c.id===catAtiva}">${c.nome}</button>`
+  ).join('');
+  $$('#filtros .chip').forEach(b=>b.addEventListener('click',()=>{
+    catAtiva = b.dataset.f;
+    $$('#filtros .chip').forEach(o=>o.setAttribute('aria-pressed', o.dataset.f===catAtiva));
+    montarGrade();
+  }));
+
+  $('#sel-faixa').innerHTML = FAIXAS.map(f=>
+    `<option value="${f.id}">${f.rotulo}</option>`).join('');
+  $('#sel-ordem').innerHTML = ORDENS.map(o=>
+    `<option value="${o.id}">${o.rotulo}</option>`).join('');
+
+  $('#sel-faixa').addEventListener('change', e=>{ faixaAtiva = e.target.value; montarGrade(); });
+  $('#sel-ordem').addEventListener('change', e=>{ ordemAtiva = e.target.value; montarGrade(); });
+}
+
+function montarGrade(){
+  const faixa = FAIXAS.find(x=>x.id===faixaAtiva);
+  let itens = PRESENTES.filter(p => (catAtiva==='todos' || p.g===catAtiva) && faixa.teste(p));
+
+  // já presenteados saem da frente, mas continuam visíveis: dizem que a lista anda
+  const dados = itens.filter(p=>p.dado), livres = itens.filter(p=>!p.dado);
+
+  const ordenar = lista => {
+    if (ordemAtiva==='menor') return [...lista].sort((a,b)=>a.v-b.v);
+    if (ordemAtiva==='maior') return [...lista].sort((a,b)=>b.v-a.v);
+    return intercalar(lista);
+  };
+  itens = [...ordenar(livres), ...ordenar(dados)];
+
+  const cat = CATEGORIAS.find(c=>c.id===catAtiva);
+  $('#loja-contagem').textContent = itens.length === 0 ? ''
+    : `${itens.length} ${itens.length===1?'presente':'presentes'}` +
+      (cat ? ` em ${cat.nome}` : '') +
+      (faixaAtiva!=='tudo' ? ` · ${FAIXAS.find(f=>f.id===faixaAtiva).rotulo.toLowerCase()}` : '');
+
+  let html = itens.length ? itens.map(p=>`
+      <article class="card${p.unico?' unico':''}${p.dado?' dado':''}" data-cod="${p.cod}">
+        <div class="foto">
+          <img src="assets/presentes/${p.cod}.webp" alt="" loading="lazy" width="680" height="510">
+          ${p.dado ? '<span class="tarja dada">Já presenteado</span>'
+                   : p.unico ? '<span class="tarja">Único disponível</span>' : ''}
+        </div>
+        <div class="corpo">
+          <h3>${p.n}</h3>
+          <p>${p.d}</p>
+          <div class="rodape">
+            <span class="valor"><i>R$</i>${brl(p.v)}</span>
+            ${p.v >= 150 && !p.dado ? `<em class="parcela">ou 3x de R$ ${parcela(p.v,3)} sem juros</em>` : ''}
+          </div>
+          ${p.dado ? '<span class="dar inerte">Já presenteado</span>'
+                   : `<a class="dar" href="${p.link}" target="_blank" rel="noopener">Presentear</a>`}
+        </div>
+      </article>`).join('')
+    : `<p class="vazio">Nenhum presente com esses filtros. <button type="button" class="limpar" id="limpar-filtros">Ver a lista inteira</button></p>`;
+
+  html += `
+      <article class="card livre">
+        <h3>Prefere contribuir com o valor que quiser?</h3>
+        <p>Se nenhum presente da lista falou com você, essa é a mesma ajuda —
+           e vale igual. Qualquer quantia, por Pix, direto para a gente.</p>
+        <div class="rodape">
+          <span class="valor-livre">Você escolhe</span>
+          <button class="dar" id="abrir-pix">Contribuir por Pix</button>
+        </div>
+      </article>`;
+  $('#grade').innerHTML = html;
+
+  const limpar = $('#limpar-filtros');
+  if (limpar) limpar.addEventListener('click', ()=>{
+    catAtiva='todos'; faixaAtiva='tudo';
+    $('#sel-faixa').value='tudo';
+    $$('#filtros .chip').forEach(o=>o.setAttribute('aria-pressed', o.dataset.f==='todos'));
+    montarGrade();
+  });
+}
+montarFiltros(); montarGrade();
+
+/* ---------- pagamento: Pix no site + cartão opcional ---------- */
+(function(){
+  const modal = $('#modal-pix'); if(!modal) return;
+  const temPix = !!(CONFIG.pixChave && CONFIG.pixNome && CONFIG.pixCidade);
+  let qrPronto = null;
+
+  /* BR Code — padrão EMV do Banco Central */
+  const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const campo = (id, v) => id + String(v.length).padStart(2,'0') + v;
+
+  function crc16(str){
+    let crc = 0xFFFF;
+    for (let i=0; i<str.length; i++){
+      crc ^= str.charCodeAt(i) << 8;
+      for (let j=0; j<8; j++)
+        crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+    }
+    return crc.toString(16).toUpperCase().padStart(4,'0');
+  }
+
+  /* sem o campo de valor (54): quem contribui escolhe a quantia no banco */
+  function brcode(){
+    const gui = campo('00','BR.GOV.BCB.PIX') + campo('01', CONFIG.pixChave);
+    let p  = campo('00','01');
+        p += campo('26', gui);
+        p += campo('52','0000');
+        p += campo('53','986');
+        p += campo('58','BR');
+        p += campo('59', semAcento(CONFIG.pixNome).toUpperCase().slice(0,25));
+        p += campo('60', semAcento(CONFIG.pixCidade).toUpperCase().slice(0,15));
+        p += campo('62', campo('05','***'));
+        p += '6304';
+    return p + crc16(p);
+  }
+
+  /* carrega a biblioteca de QR só na primeira abertura — arquivo local, sem CDN */
+  function carregarQR(){
+    if (qrPronto) return qrPronto;
+    qrPronto = new Promise(resolve=>{
+      if (window.qrcode) return resolve(true);
+      const sc = document.createElement('script');
+      sc.src = 'assets/qrcode.js';
+      sc.onload = ()=>resolve(!!window.qrcode);
+      sc.onerror = ()=>resolve(false);
+      document.head.appendChild(sc);
+    });
+    return qrPronto;
+  }
+
+  async function desenharQR(texto){
+    const caixa = $('#pix-qr');
+    caixa.innerHTML = '';
+    const instr = $('#pix-instrucao');
+    const semQR = ()=>{ caixa.classList.add('vazio');
+      instr.textContent = 'Copie o código abaixo e cole no Pix do app do seu banco.'; };
+    const ok = await carregarQR();
+    if(!ok) return semQR();
+    try {
+      const qr = window.qrcode(0, 'M');   // 0 = escolhe sozinho a menor versão que couber
+      qr.addData(texto);
+      qr.make();
+      const n = qr.getModuleCount(), margem = 4, lado = 8;
+      const px = (n + margem*2) * lado;
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = px;
+      cv.setAttribute('role','img');
+      cv.setAttribute('aria-label','QR Code para pagar com Pix');
+      const ct = cv.getContext('2d');
+      ct.fillStyle = '#ffffff'; ct.fillRect(0,0,px,px);
+      ct.fillStyle = '#2E3528';
+      for (let r=0; r<n; r++)
+        for (let c=0; c<n; c++)
+          if (qr.isDark(r,c)) ct.fillRect((c+margem)*lado, (r+margem)*lado, lado, lado);
+      caixa.classList.remove('vazio');
+      caixa.appendChild(cv);
+      instr.textContent = 'No computador, aponte a câmera do celular. No celular, copie o código abaixo e cole no Pix do seu banco.';
+    } catch(e){ semQR(); }
+  }
+
+  let codigoAtual = '';
+
+  function abrir(){
+    if (!temPix) return;
+    codigoAtual = brcode();
+    $('#pix-copiado').textContent = '';
+    $('#pix-chave-texto').textContent = CONFIG.pixChave;
+    desenharQR(codigoAtual);
+
+    const texto = 'Oi! Acabei de contribuir pelo Pix do site de vocês. Parabéns aos dois!';
+    $('#link-avisar').href = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(texto);
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function fechar(){ modal.hidden = true; document.body.style.overflow = ''; }
+
+  $$('[data-fechar]', modal).forEach(el=>el.addEventListener('click', fechar));
+  addEventListener('keydown', e=>{ if(e.key==='Escape' && !modal.hidden) fechar(); });
+
+  $('#copiar-chave').addEventListener('click', async ()=>{
+    const aviso = $('#pix-copiado');
+    try {
+      await navigator.clipboard.writeText(CONFIG.pixChave);
+      aviso.textContent = 'Chave copiada. Cole em Pix → transferir → chave.';
+    } catch(e){
+      aviso.textContent = 'Não consegui copiar. Selecione a chave acima e copie na mão.';
+    }
+  });
+
+  $('#pix-copiar').addEventListener('click', async ()=>{
+    const aviso = $('#pix-copiado');
+    try {
+      await navigator.clipboard.writeText(codigoAtual);
+      aviso.textContent = 'Código copiado. Agora é só colar no app do banco.';
+    } catch(e){
+      aviso.textContent = 'Não consegui copiar. Toque e segure no código do QR para usar a câmera.';
+    }
+  });
+
+  // delegação: o botão é recriado toda vez que a grade muda de filtro
+  document.addEventListener('click', e=>{
+    if (e.target.closest('#abrir-pix')) abrir();
+  });
+})();
+</script>
+</body>
+</html>
